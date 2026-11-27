@@ -38,7 +38,7 @@ Summary(zh_CN.UTF-8):	MySQL数据库服务器
 Name:		mysql%{majorver}
 # keep stable (and not "innovation") line here
 Version:	8.0.46
-Release:	4
+Release:	5
 License:	GPL v2 + MySQL FOSS License Exception
 Group:		Applications/Databases
 #Source0Download: https://dev.mysql.com/downloads/mysql/8.0.html#downloads
@@ -73,11 +73,14 @@ Patch24:	mysql-cmake.patch
 Patch25:	mysql-readline.patch
 
 Patch26:	mysqldumpslow-clusters.patch
-# 8.0 is EOL upstream, so post-8.0.46 security fixes come from Ubuntu
+# 8.0 is EOL upstream, so post-8.0.46 security fixes come from Ubuntu or
+# are backported from 8.4
 Patch27:	mysql-CVE-2026-46862.patch
 Patch28:	mysql-CVE-2026-46863.patch
 Patch29:	mysql-2026-07-cpu.patch
 Patch30:	mysql-old-server-auth.patch
+Patch31:	mysql-2026-10-cpu.patch
+Patch32:	mysql-2026-11-cspu.patch
 URL:		https://www.mysql.com/products/community/
 BuildRequires:	bison >= 1.875
 %{?with_system_boost:BuildRequires:	boost-devel >= 1.77.0}
@@ -134,7 +137,7 @@ Provides:	user(mysql)
 Obsoletes:	MySQL < 3.22.27
 Obsoletes:	mysql-server < 4
 Conflicts:	logrotate < 3.8.0
-BuildRoot:	%{tmpdir}/mysql-%{version}-root-%(id -u -n)
+BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		_libexecdir	%{_sbindir}
 %define		_localstatedir	/var/lib/%{name}
@@ -318,9 +321,9 @@ Summary:	Shared libraries for MySQL
 Summary(pl.UTF-8):	Biblioteki współdzielone MySQL
 Group:		Libraries
 Requires:	zlib >= 1.2.12
+Suggests:	%{name}-client-plugins = %{version}-%{release}
 Obsoletes:	libmysql10 < 4
 Obsoletes:	mysql-doc < 4.1.12
-Suggests:	%{name}-client-plugins = %{version}-%{release}
 
 %description libs
 Shared libraries for MySQL.
@@ -354,11 +357,11 @@ Group:		Development/Libraries
 Requires:	%{name}-libs = %{version}-%{release}
 %{?with_ssl:Requires:	openssl-devel >= 1.1.1}
 Requires:	zlib-devel >= 1.2.12
+Provides:	mysql-devel = %{version}-%{release}
 Obsoletes:	MySQL-devel < 3.22.27
 Obsoletes:	libmysql10-devel < 4
-Obsoletes:	webscalesql-devel
-Provides:	mysql-devel = %{version}-%{release}
 Obsoletes:	mysql-devel < %{version}-%{release}
+Obsoletes:	webscalesql-devel
 
 %description devel
 This package contains the development header files and other files
@@ -516,6 +519,8 @@ Ten pakiet zawiera standardowego demona MySQL NDB CPC.
 %patch -P28 -p1
 %patch -P29 -p1
 %patch -P30 -p1
+%patch -P31 -p1
+%patch -P32 -p1
 
 #%%patch -P26 -p1
 
