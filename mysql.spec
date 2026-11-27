@@ -29,13 +29,13 @@ Summary(zh_CN.UTF-8):	MySQL数据库服务器
 %define majorver	9.7
 Name:		mysql%{majorver}
 # keep stable (and not "innovation") line here
-Version:	9.7.4
-Release:	2
+Version:	9.7.4.1
+Release:	1
 License:	GPL v2 + MySQL FOSS License Exception
 Group:		Applications/Databases
 #Source0Download: https://dev.mysql.com/downloads/mysql/%{majorver}.html#downloads
 Source0:	https://cdn.mysql.com/Downloads/MySQL-%{majorver}/mysql-%{version}.tar.gz
-# Source0-md5:	55a8f054435120d47d7a8700986997fd
+# Source0-md5:	cda845916e42e2c08fc570348bf9f8c9
 Source1:	mysql.init
 Source2:	mysql.sysconfig
 Source3:	mysql.logrotate
@@ -102,7 +102,7 @@ Obsoletes:	mysql-server < 4
 Conflicts:	logrotate < 3.8.0
 # "MySQL supports only 64-bit platforms."
 BuildArch:	%{x8664} %{arch64}
-BuildRoot:	%{tmpdir}/mysql-%{version}-root-%(id -u -n)
+BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		_libexecdir	%{_sbindir}
 %define		_localstatedir	/var/lib/%{name}
@@ -286,9 +286,9 @@ Summary:	Shared libraries for MySQL
 Summary(pl.UTF-8):	Biblioteki współdzielone MySQL
 Group:		Libraries
 Requires:	zlib >= 1.2.12
+Suggests:	%{name}-client-plugins = %{version}-%{release}
 Obsoletes:	libmysql10 < 4
 Obsoletes:	mysql-doc < 4.1.12
-Suggests:	%{name}-client-plugins = %{version}-%{release}
 
 %description libs
 Shared libraries for MySQL.
@@ -339,11 +339,11 @@ Group:		Development/Libraries
 Requires:	%{name}-libs = %{version}-%{release}
 %{?with_ssl:Requires:	openssl-devel >= 1.1.1}
 Requires:	zlib-devel >= 1.2.12
+Provides:	mysql-devel = %{version}-%{release}
 Obsoletes:	MySQL-devel < 3.22.27
 Obsoletes:	libmysql10-devel < 4
-Obsoletes:	webscalesql-devel
-Provides:	mysql-devel = %{version}-%{release}
 Obsoletes:	mysql-devel < %{version}-%{release}
+Obsoletes:	webscalesql-devel
 
 %description devel
 This package contains the development header files and other files
